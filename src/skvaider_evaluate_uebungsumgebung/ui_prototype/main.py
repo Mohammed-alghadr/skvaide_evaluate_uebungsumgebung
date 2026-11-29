@@ -5,9 +5,9 @@ from pyramid.config import Configurator
 from pyramid.response import FileResponse
 
 try:
-    from .views import evaluations_view, run_detail_view, runs_view
+    from . import views
 except ImportError:
-    from views import evaluations_view, run_detail_view, runs_view
+    import views
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -22,30 +22,14 @@ def create_app():
         config.add_view(index_view, route_name="home", request_method="GET")
 
         config.add_route("evaluations", "/api/evaluations")
-        config.add_view(
-            evaluations_view,
-            route_name="evaluations",
-            request_method="GET",
-            renderer="json",
-        )
-
         config.add_route("runs", "/api/runs")
-        config.add_view(
-            runs_view,
-            route_name="runs",
-            request_method="GET",
-            renderer="json",
-        )
-
         config.add_route("run_detail", "/api/runs/{run_id}")
-        config.add_view(
-            run_detail_view,
-            route_name="run_detail",
-            request_method="GET",
-            renderer="json",
-        )
 
-        config.add_static_view(name="static", path=HERE, cache_max_age=0)
+        config.add_route("partial_evaluations", "/partials/evaluations")
+        config.add_route("partial_runs", "/partials/runs")
+        config.add_route("partial_run_detail", "/partials/runs/{run_id}")
+
+        config.scan(views)
 
         return config.make_wsgi_app()
 
