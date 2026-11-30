@@ -179,7 +179,7 @@ def _case_row(case):
         "<tr>"
         f'<td class="font-monospace small">{_e(case.get("id"))}</td>'
         f'<td class="small">{_e(case.get("grundtyp"))}</td>'
-        f'<td class="text-break">{_e(case.get("frage"))}</td>'
+        f'<td class="text-break" style="min-width: 220px;">{_e(case.get("frage"))}</td>'
         f'<td class="text-break text-muted">{_e(case.get("sollantwort"))}</td>'
         f'<td class="text-break">{_e(case.get("istantwort"))}</td>'
         f'<td class="text-center">{_e(case.get("pruefung"))}</td>'
