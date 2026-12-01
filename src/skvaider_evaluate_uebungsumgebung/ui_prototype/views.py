@@ -163,9 +163,9 @@ def _run_row(run):
         f"<td>{_badge(run.get('status'), RUN_BADGES)}</td>"
         f'<td class="small">{_e(run.get("started_at"))}</td>'
         f'<td class="text-end">{_int(agg["total"])}</td>'
-        f'<td class="text-end small">{_int(agg["success"])} / {_int(agg["failure"])} / {_int(agg["error"])}</td>'
+        f'<td class="text-end small text-nowrap">{_int(agg["success"])} / {_int(agg["failure"])} / {_int(agg["error"])}</td>'
         f'<td class="text-end">{_pct(agg["pass_rate"])}</td>'
-        f'<td class="text-end small">{_ms(agg["latency_p50_ms"])} / {_ms(agg["latency_p95_ms"])}</td>'
+        f'<td class="text-end small text-nowrap">{_ms(agg["latency_p50_ms"])} / {_ms(agg["latency_p95_ms"])}</td>'
         f'<td class="text-end">{_int(agg["tokens_total"])}</td>'
         "</tr>"
     )
@@ -179,9 +179,9 @@ def _case_row(case):
         "<tr>"
         f'<td class="font-monospace small">{_e(case.get("id"))}</td>'
         f'<td class="small">{_e(case.get("grundtyp"))}</td>'
-        f'<td class="text-break">{_e(case.get("frage"))}</td>'
+        f'<td class="text-break" style="min-width: 220px;">{_e(case.get("frage"))}</td>'
         f'<td class="text-break text-muted">{_e(case.get("sollantwort"))}</td>'
-        f'<td class="text-break">{_e(case.get("istantwort"))}</td>'
+        f'<td class="text-break" style="min-width: 260px;">{_e(case.get("istantwort"))}</td>'
         f'<td class="text-center">{_e(case.get("pruefung"))}</td>'
         f"<td>{_badge(case.get('status'), CASE_BADGES)}{error}</td>"
         f'<td class="text-end small">{_ms(case.get("laufzeit_ms"))}</td>'
@@ -305,9 +305,9 @@ def runs_partial(request):
         f'<div class="small text-muted mb-2">{len(data)} Runs</div>'
         '<div class="table-responsive"><table class="table table-hover align-middle mb-0">'
         '<thead class="table-light"><tr><th>Run-ID</th><th>Evaluation</th><th>Status</th><th>Start</th>'
-        '<th class="text-end">Fälle</th><th class="text-end">ok / failure / error</th>'
-        '<th class="text-end">Erfolg</th><th class="text-end">Latenz p50 / p95</th>'
-        '<th class="text-end">Tokens</th></tr></thead>'
+        '<th class="text-end text-nowrap">Fälle</th><th class="text-end text-nowrap">ok / failure / error</th>'
+        '<th class="text-end text-nowrap">Erfolg</th><th class="text-end text-nowrap">Latenz p50 / p95</th>'
+        '<th class="text-end text-nowrap">Tokens</th></tr></thead>'
         f"<tbody>{rows}</tbody></table></div>"
     )
 
