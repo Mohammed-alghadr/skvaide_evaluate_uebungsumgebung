@@ -181,7 +181,7 @@ def _case_row(case):
         f'<td class="small">{_e(case.get("grundtyp"))}</td>'
         f'<td class="text-break" style="min-width: 220px;">{_e(case.get("frage"))}</td>'
         f'<td class="text-break text-muted">{_e(case.get("sollantwort"))}</td>'
-        f'<td class="text-break">{_e(case.get("istantwort"))}</td>'
+        f'<td class="text-break" style="min-width: 260px;">{_e(case.get("istantwort"))}</td>'
         f'<td class="text-center">{_e(case.get("pruefung"))}</td>'
         f"<td>{_badge(case.get('status'), CASE_BADGES)}{error}</td>"
         f'<td class="text-end small">{_ms(case.get("laufzeit_ms"))}</td>'
